@@ -1,0 +1,73 @@
+# 📊 TypeFilterByNat (Versión 1.0.0)
+
+Un sistema ágil e interactivo desarrollado en Python para la extracción, cruce y auditoría dinámica de registros masivos de nómina. Esta herramienta se conecta directamente a una base de datos PostgreSQL montada en Docker, permitiendo a los usuarios filtrar miles de filas en milisegundos y exportar reportes personalizados a Excel de forma visual.
+
+---
+
+## 🎯 Objetivo del Sistema
+
+El objetivo principal de **TypeFilterByNat** es optimizar el tiempo de análisis del departamento de finanzas y recursos humanos. Transforma procesos tediosos de bases de datos masivas en una experiencia visual intuitiva, permitiendo:
+* **Cruzar información** de empleados contra sus conceptos de nómina (percepciones y deducciones) al instante.
+* **Reducir la dependencia de consultas de código (SQL)** manuales para la generación de reportes diarios.
+* **Automatizar la exportación** de datos filtrados y limpios directamente a formatos ejecutivos (`.xlsx`).
+
+---
+
+## 🚀 Detalles de la Versión 1 (V1)
+
+Esta primera versión se enfoca en la estabilidad de la conexión, la velocidad de procesamiento y la simplicidad de la interfaz de usuario:
+
+* **Conectividad Eficiente:** Integración nativa con PostgreSQL mediante un contenedor de Docker aislado y optimizado con caché de conexión (`@st.cache_resource`).
+* **Módulo de Filtrado Dinámico:** Búsquedas en tiempo real que ignoran mayúsculas/minúsculas para Nombres y RFCs.
+* **Control de Rangos Financieros:** Control deslizante interactivo (*Slider*) para segmentar registros basados en montos mínimos y máximos de forma exacta.
+* **Cruce Automático de Tablas (JOIN):** Capacidad de unificar la tabla de `empleados` y `conceptos` a través de su identificador común (`num_cons`) con un solo clic.
+* **Motor de Exportación Directa:** Descarga inmediata de la vista actual en pantalla a un archivo Excel limpio utilizando almacenamiento temporal en memoria (*BytesIO*).
+
+---
+
+## 🛠️ Configuración y Setup
+
+Sigue estos pasos para levantar el entorno de desarrollo y ejecutar la aplicación en tu máquina local.
+
+### 📋 Prerrequisitos
+* Tener instalado **Docker** y **Docker Desktop**.
+* Tener instalado **Python 3.10 o superior**.
+* Un gestor de bases de datos como **DBeaver** (opcional, para auditoría visual).
+
+### 1. Levantar la Base de Datos (Docker)
+Asegúrate de tener tu archivo `compose.yaml` (o `docker-compose.yml`) en la raíz del proyecto y ejecuta en tu terminal:
+
+```bash
+docker compose up -d
+Nota: Esto levantará el contenedor de Postgres en el puerto 5432 con las credenciales configuradas (admin/admin123). Asegúrate de haber importado los archivos CSV correspondientes a la base de datos nomina_db antes de correr la interfaz.
+
+2. Configurar el Entorno Virtual de Python
+Dentro de la carpeta del proyecto (TypeFilterByNat), abre una terminal y crea un entorno aislado:
+
+Bash
+# Crear entorno virtual
+python -m venv venv
+
+# Activar el entorno
+# En Windows (PowerShell):
+.\venv\Scripts\activate
+
+# En Mac/Linux:
+source venv/bin/activate
+3. Instalar Dependencias
+Con el entorno virtual activo (venv), instala las librerías necesarias ejecutando:
+
+Bash
+pip install pandas sqlalchemy psycopg2-binary openpyxl streamlit
+4. Ejecutar la Aplicación
+Para lanzar la interfaz gráfica en tu navegador web, ejecuta el siguiente comando:
+
+Bash
+streamlit run app.py
+La aplicación se abrirá automáticamente en la dirección local: http://localhost:8501.
+
+Desarrollado con ❤️ por Natalia Niebla Rosales - 2026
+
+
+### 💡 Tip de uso:
+Puedes copiar este bloque por completo, crear un archivo nuevo llamado `README.md` en la raíz

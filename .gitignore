@@ -1,0 +1,28 @@
+# Entornos virtuales (¡El más importante!)
+venv/
+ENV/
+env/
+
+# Archivos de caché de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Configuraciones de Streamlit locales
+.streamlit/
+
+# Datos y reportes (Evita subir los Excel generados o bases de datos locales)
+*.xlsx
+*.csv
+*.sql
+*.sqlite
+
+# Configuraciones de editores de código
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
