@@ -1,19 +1,24 @@
 import streamlit as st
 import pandas as pd
 from sqlalchemy import create_engine
-import io
+import os
+from dotenv import load_workbook  # O directamente load_dotenv
+from dotenv import load_dotenv
 
-# Configuración de la página web
+# Cargar las variables del archivo .env
+load_dotenv()
+
 st.set_page_config(page_title="Sistema de Auditoría de Nómina", layout="wide")
 st.title("📊 Extractor y Filtro de Nómina Dinámico")
 
-# 1. Conexión al contenedor de Docker (PostgreSQL)
-@st.cache_resource # Para mantener la conexión abierta eficientemente
+# Leer la URL oculta de forma segura
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+@st.cache_resource
 def conectar_bd():
-    return create_engine("postgresql://admin:admin123@localhost:5432/SDA_db")
+    return create_engine(DATABASE_URL)
 
 engine = conectar_bd()
-
 # 2. Barra lateral para los controles principales
 st.sidebar.header("Configuración del Reporte")
 tipo_reporte = st.sidebar.selectbox(
