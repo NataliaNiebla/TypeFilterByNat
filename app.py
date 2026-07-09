@@ -2,8 +2,8 @@ import streamlit as st
 import pandas as pd
 from sqlalchemy import create_engine
 import os
-from dotenv import load_workbook  # O directamente load_dotenv
-from dotenv import load_dotenv
+import io
+from dotenv import load_dotenv 
 
 # Cargar las variables del archivo .env
 load_dotenv()
@@ -19,6 +19,7 @@ def conectar_bd():
     return create_engine(DATABASE_URL)
 
 engine = conectar_bd()
+
 # 2. Barra lateral para los controles principales
 st.sidebar.header("Configuración del Reporte")
 tipo_reporte = st.sidebar.selectbox(
