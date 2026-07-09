@@ -1,4 +1,4 @@
-# 📊 TypeFilterByNat (Versión 1.0.0)
+# 📊 TypeFilterByNat (Versión 1.1.0)
 
 Un sistema ágil e interactivo desarrollado en Python para la extracción, cruce y auditoría dinámica de registros masivos de nómina. Esta herramienta se conecta directamente a una base de datos PostgreSQL montada en Docker, permitiendo a los usuarios filtrar miles de filas en milisegundos y exportar reportes personalizados a Excel de forma visual.
 
@@ -13,11 +13,12 @@ El objetivo principal de **TypeFilterByNat** es optimizar el tiempo de análisis
 
 ---
 
-## 🚀 Detalles de la Versión 1 (V1)
+## 🚀 Detalles de la Versión 1.1 (V1.1)
 
-Esta primera versión se enfoca en la estabilidad de la conexión, la velocidad de procesamiento y la simplicidad de la interfaz de usuario:
+Esta versión introduce mejoras de seguridad esenciales para la gestión de credenciales y estabilidad de la conexión:
 
-* **Conectividad Eficiente:** Integración nativa con PostgreSQL mediante un contenedor de Docker aislado y optimizado con caché de conexión (`@st.cache_resource`).
+* **Seguridad por Variables de Entorno:** Migración de credenciales hardcodeadas hacia una arquitectura basada en un archivo `.env` aislado, protegiendo los accesos a la base de datos de ser expuestos en repositorios públicos.
+* **Conectividad Eficiente:** Integración nativa con PostgreSQL mediante un contenedor de Docker optimizado con caché de conexión (`@st.cache_resource`).
 * **Módulo de Filtrado Dinámico:** Búsquedas en tiempo real que ignoran mayúsculas/minúsculas para Nombres y RFCs.
 * **Control de Rangos Financieros:** Control deslizante interactivo (*Slider*) para segmentar registros basados en montos mínimos y máximos de forma exacta.
 * **Cruce Automático de Tablas (JOIN):** Capacidad de unificar la tabla de `empleados` y `conceptos` a través de su identificador común (`num_cons`) con un solo clic.
@@ -39,12 +40,13 @@ Asegúrate de tener tu archivo `compose.yaml` (o `docker-compose.yml`) en la ra�
 
 ```bash
 docker compose up -d
-Nota: Esto levantará el contenedor de Postgres en el puerto 5432 con las credenciales configuradas (admin/admin123). Asegúrate de haber importado los archivos CSV correspondientes a la base de datos nomina_db antes de correr la interfaz.
+Nota: Esto levantará el contenedor de Postgres en el puerto 5432 con las credenciales configuradas (admin/admin123). Asegúrate de haber importado los archivos CSV correspondientes a la base de datos nomina_db desde DBeaver antes de correr la interfaz.
+```
 
-2. Configurar el Entorno Virtual de Python
+### 2. Configurar el Entorno Virtual de Python
 Dentro de la carpeta del proyecto (TypeFilterByNat), abre una terminal y crea un entorno aislado:
 
-Bash
+```bash
 # Crear entorno virtual
 python -m venv venv
 
@@ -54,20 +56,24 @@ python -m venv venv
 
 # En Mac/Linux:
 source venv/bin/activate
-3. Instalar Dependencias
+```
+
+### 3. Instalar Dependencias
 Con el entorno virtual activo (venv), instala las librerías necesarias ejecutando:
 
-Bash
-pip install pandas sqlalchemy psycopg2-binary openpyxl streamlit
-4. Ejecutar la Aplicación
+```bash
+pip install pandas sqlalchemy psycopg2-binary openpyxl streamlit python-dotenv
+```
+
+### 4. Configurar las Variables de Entorno (Clave de Seguridad)
+Crea un archivo llamado .env en la raíz de tu proyecto (este archivo está configurado en el .gitignore para que nunca se suba a GitHub) 
+
+### 5. Ejecutar la Aplicación
 Para lanzar la interfaz gráfica en tu navegador web, ejecuta el siguiente comando:
 
-Bash
+```bash
 streamlit run app.py
 La aplicación se abrirá automáticamente en la dirección local: http://localhost:8501.
+```
 
-Desarrollado con ❤️ por Natalia Niebla Rosales - 2026
-
-
-### 💡 Tip de uso:
-Puedes copiar este bloque por completo, crear un archivo nuevo llamado `README.md` en la raíz
+Desarrollado con 💜 por Natalia Niebla Rosales - 2026
